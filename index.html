@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="RC Everyday Finds — fashionable clothing, jewelry, watches, shoes, accessories and everyday treasures, new and pre-loved.">
+  <meta name="theme-color" content="#fff5f7">
+  <title>RC Everyday Finds | Little Treasures, Everyday Style</title>
+  <style>
+    :root {
+      --rose:#f4cbd6; --rose-deep:#a94f6c; --blush:#fff5f7; --cream:#fffdf8;
+      --gold:#b58a45; --ink:#3e3034; --muted:#76666b; --line:#ecdde0;
+      --shadow:0 14px 34px rgba(88,48,61,.10);
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); background:linear-gradient(180deg,#fff8fa 0%,#fffdf9 45%,#fff7f8 100%); font-family:Arial,Helvetica,sans-serif; }
+    a { color:inherit; }
+    .topline { background:#6a414c; color:#fff; text-align:center; padding:9px 16px; font-size:.83rem; letter-spacing:.04em; }
+    header { padding:20px 5vw 14px; border-bottom:1px solid var(--line); background:rgba(255,253,248,.92); }
+    .brand { display:flex; align-items:center; justify-content:center; gap:14px; text-align:center; }
+    .brandmark { width:54px; height:54px; display:grid; place-items:center; border:1px solid var(--gold); border-radius:50%; color:var(--gold); font-family:Georgia,serif; font-size:1.2rem; }
+    h1 { margin:0; font-family:Georgia,'Times New Roman',serif; font-size:clamp(1.8rem,4vw,2.8rem); font-weight:500; letter-spacing:.02em; color:#744655; }
+    .tagline { margin:5px 0 0; color:var(--gold); font-family:Georgia,serif; letter-spacing:.16em; font-size:.72rem; }
+    nav { display:flex; flex-wrap:wrap; justify-content:center; gap:18px; margin-top:17px; font-size:.9rem; }
+    nav a { text-decoration:none; color:#674b53; }
+    nav a:hover { color:var(--rose-deep); }
+    .hero { max-width:1180px; margin:30px auto 22px; padding:0 22px; }
+    .hero-card { overflow:hidden; position:relative; border:1px solid #ead6dc; border-radius:26px; padding:clamp(28px,5vw,58px); background:radial-gradient(circle at 85% 15%,#fff 0 8%,transparent 30%),linear-gradient(120deg,#f9e3e9,#fff9f3 70%); box-shadow:var(--shadow); }
+    .hero-card:after { content:"♡"; position:absolute; right:7%; bottom:-42px; color:rgba(181,138,69,.13); font-size:clamp(130px,24vw,260px); line-height:1; pointer-events:none; }
+    .eyebrow { color:var(--rose-deep); letter-spacing:.18em; text-transform:uppercase; font-size:.73rem; font-weight:bold; }
+    .hero h2 { position:relative; z-index:1; max-width:650px; margin:12px 0; font-family:Georgia,serif; font-size:clamp(2.2rem,6vw,4.4rem); line-height:1.03; font-weight:500; color:#553943; }
+    .hero p { position:relative; z-index:1; max-width:560px; line-height:1.7; color:#6d5c61; }
+    .cta { display:inline-block; position:relative; z-index:1; margin-top:10px; padding:13px 22px; border-radius:30px; background:#7b4a59; color:white; text-decoration:none; font-weight:bold; box-shadow:0 7px 18px rgba(123,74,89,.18); }
+    .section { max-width:1180px; margin:0 auto; padding:26px 22px 42px; }
+    .section-head { display:flex; align-items:end; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:20px; }
+    .section h2 { margin:0; font-family:Georgia,serif; font-size:clamp(1.7rem,4vw,2.4rem); font-weight:500; color:#704653; }
+    .section-head p { margin:7px 0 0; color:var(--muted); }
+    .filters { display:flex; flex-wrap:wrap; gap:8px; margin:18px 0 22px; }
+    .filter { border:1px solid #e4cbd2; border-radius:25px; padding:9px 15px; background:#fff; color:#704653; cursor:pointer; }
+    .filter.active,.filter:hover { background:#7b4a59; color:#fff; border-color:#7b4a59; }
+    .search { width:min(100%,260px); border:1px solid #e4cbd2; border-radius:24px; padding:11px 15px; font-size:.95rem; background:#fff; }
+    .grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; }
+    .product { background:#fff; border:1px solid var(--line); border-radius:18px; overflow:hidden; box-shadow:0 8px 22px rgba(88,48,61,.07); display:flex; flex-direction:column; }
+    .product img { display:block; width:100%; aspect-ratio:4/5; object-fit:cover; background:#f8edf0; }
+    .product-body { padding:15px; display:flex; flex-direction:column; flex:1; }
+    .tag { color:var(--rose-deep); font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; font-weight:bold; }
+    .product h3 { margin:7px 0 5px; font-family:Georgia,serif; font-size:1.14rem; font-weight:500; }
+    .price { color:#80505e; font-weight:bold; font-size:1.2rem; margin:4px 0 8px; }
+    .details { margin:0 0 14px; color:var(--muted); font-size:.88rem; line-height:1.55; }
+    .ask { margin-top:auto; display:block; text-align:center; border:1px solid #8c5b69; border-radius:24px; padding:10px 12px; color:#754653; text-decoration:none; font-size:.9rem; font-weight:bold; }
+    .ask:hover { background:#7b4a59; color:#fff; }
+    .note { margin-top:20px; padding:15px 17px; background:#fff8fa; border:1px solid #efdde2; border-radius:14px; color:#6f5d62; font-size:.88rem; line-height:1.6; }
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .info { padding:24px; border:1px solid var(--line); border-radius:18px; background:#fff; }
+    .info h3 { margin:0 0 9px; color:#754653; font-family:Georgia,serif; font-size:1.3rem; font-weight:500; }
+    .info p { margin:0; line-height:1.7; color:var(--muted); }
+    .contact-panel { margin-top:20px; padding:24px; border-radius:18px; background:#f8e8ed; border:1px solid #ecd2da; }
+    .contact-panel h3 { margin:0 0 8px; color:#704653; font-family:Georgia,serif; font-size:1.45rem; font-weight:500; }
+    .contact-panel p { margin:0; color:#6d5c61; line-height:1.65; }
+    footer { text-align:center; padding:26px 18px; background:#68424d; color:#fff; font-size:.84rem; line-height:1.7; }
+    footer span { color:#f2d7a8; }
+    @media(max-width:900px) { .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media(max-width:560px) { header { padding-top:16px; } .brand { gap:9px; } .brandmark { width:43px;height:43px;font-size:1rem; } .tagline { letter-spacing:.09em;font-size:.62rem; } nav { gap:12px; font-size:.82rem; } .hero { margin-top:18px; } .hero-card { border-radius:19px; } .grid { grid-template-columns:1fr 1fr; gap:11px; } .product-body { padding:11px; } .product h3 { font-size:1rem; } .details { font-size:.8rem; } .about-grid { grid-template-columns:1fr; } .search { width:100%; } }
+    @media(max-width:360px) { .grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="topline">A little style, a little sparkle, and everyday treasures ♡</div>
+  <header>
+    <div class="brand">
+      <div class="brandmark">RC</div>
+      <div>
+        <h1>RC Everyday Finds</h1>
+        <p class="tagline">STYLE • COMFORT • EVERYDAY TREASURES</p>
+      </div>
+    </div>
+    <nav aria-label="Main navigation">
+      <a href="#home">Home</a><a href="#shop">Shop Finds</a><a href="#about">About</a><a href="#shipping">Shipping & Pickup</a><a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-card">
+        <div class="eyebrow">Welcome to our boutique</div>
+        <h2>Find something lovely for every day.</h2>
+        <p>Discover fashionable clothing, jewelry, watches, shoes, accessories, gifts and little treasures. Browse new and pre-loved finds selected with care.</p>
+        <a class="cta" href="#shop">Explore the Finds&nbsp; →</a>
+      </div>
+    </section>
+
+    <section class="section" id="shop">
+      <div class="section-head">
+        <div>
+          <h2>Shop Everyday Finds</h2>
+          <p>Browse the current sample collection. Ask to confirm availability before arranging a purchase.</p>
+        </div>
+        <input id="search" class="search" type="search" placeholder="Search the collection…" aria-label="Search products">
+      </div>
+      <div class="filters" id="filters">
+        <button class="filter active" data-category="All">All Finds</button>
+        <button class="filter" data-category="Clothing">Clothing</button>
+        <button class="filter" data-category="Jewelry">Jewelry & Watches</button>
+        <button class="filter" data-category="Shoes">Shoes</button>
+      </div>
+      <div class="grid" id="products"></div>
+      <div class="note">Prices and sizes shown are from previously prepared RC Everyday Finds listings. Items may have sold or changed; please confirm stock, condition, shipping cost and pickup arrangements before paying.</div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="section-head"><div><h2>A little about us</h2><p>Everyday style should feel welcoming and affordable.</p></div></div>
+      <div class="about-grid">
+        <div class="info"><h3>What you'll find</h3><p>Clothing, jewelry sets, watches, shoes, handbags, accessories, beauty finds, gifts and everyday treasures — including both new and pre-loved items.</p></div>
+        <div class="info"><h3>Shop with confidence</h3><p>We aim to describe each item clearly. Please ask questions about sizing, condition, measurements and availability before completing a purchase.</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="shipping">
+      <div class="section-head"><div><h2>Shipping & Local Pickup</h2><p>Simple arrangements, confirmed with you before purchase.</p></div></div>
+      <div class="about-grid">
+        <div class="info"><h3>U.S. shipping</h3><p>U.S. shipping is planned. Shipping cost and delivery details must be confirmed for each order before payment.</p></div>
+        <div class="info"><h3>Local pickup</h3><p>Local pickup by appointment in the Lexington, North Carolina area. The exact meeting details will be confirmed directly with the customer.</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="contact-panel">
+        <h3>Let's connect ♡</h3>
+        <p>This starter store is ready for your contact details. Before customers can place real orders, add the email address, Facebook page or other contact method you want shoppers to use. A secure checkout link can also be added when your PayPal or other payment account is ready.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>RC Everyday Finds</strong><br>
+    <span>Style • Comfort • Everyday Treasures</span><br>
+    © <span id="year"></span> RC Everyday Finds
+  </footer>
+
+  <script>
+    const products = [{"name": "Two-Tone Dress & Sandal Set", "category": "Clothing", "price": "25.00", "details": "Size 3X dress with matching sandals, shoe size 7. Pre-loved listing; please ask to confirm availability and condition.", "image": "Chic Two-Tone Dress and Sandal Set.png", "tag": "Pre-loved find"}, {"name": "Watch & Pendant Set", "category": "Jewelry", "price": "25.00", "details": "A statement watch and matching gem pendant set. Please ask to confirm availability and condition.", "image": "Elegant Watch & Pendant Set Ad.png", "tag": "Accessory find"}, {"name": "Cloud Nine Cozy Slippers", "category": "Shoes", "price": "18.00", "details": "Soft blush-pink fluffy slippers, size 6. Please ask to confirm availability and condition.", "image": "Blush Pink Slippers: Cloud Nine Comfort.png", "tag": "Comfort find"}, {"name": "Chic Comfort Lounge Dress", "category": "Clothing", "price": "25.00", "details": "Lounge dress, size 2X. Please ask to confirm availability and condition.", "image": "Chic Comfort Lounge Dress Ad(1).png", "tag": "Everyday style"}];
+    const root = document.getElementById('products');
+    const search = document.getElementById('search');
+    let active = 'All';
+    function render() {
+      const q = search.value.trim().toLowerCase();
+      const filtered = products.filter(p =>
+        (active === 'All' || p.category === active) &&
+        (p.name + ' ' + p.details + ' ' + p.category).toLowerCase().includes(q)
+      );
+      root.innerHTML = filtered.length ? filtered.map(p => `
+        <article class="product">
+          <img src="assets/${encodeURIComponent(p.image)}" alt="${p.name}" loading="lazy">
+          <div class="product-body">
+            <div class="tag">${p.tag}</div>
+            <h3>${p.name}</h3>
+            <div class="price">$${p.price}</div>
+            <p class="details">${p.details}</p>
+            <a class="ask" href="#contact" aria-label="Ask about ${p.name}">Ask about this item</a>
+          </div>
+        </article>`).join('') : '<p>No items match that search. Try another word or choose All Finds.</p>';
+    }
+    document.querySelectorAll('.filter').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active'); active = btn.dataset.category; render();
+    }));
+    search.addEventListener('input', render);
+    document.getElementById('year').textContent = new Date().getFullYear();
+    render();
+  </script>
+</body>
+</html>
